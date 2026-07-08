@@ -1,0 +1,21 @@
+# Optional convenience wrapper around the Dockerfile.
+#
+#   docker compose up --build
+#       -> build the image and serve on http://localhost:8000
+#   docker compose run --rm web python manage.py test
+#       -> run the test suite
+#   docker compose run --rm web python manage.py createsuperuser
+#       -> create an admin login
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,0.0.0.0"
+      # Keep the SQLite file in a mounted directory (see volume below).
+      DJANGO_DB_PATH: "/app/data/db.sqlite3"
+    volumes:
+      # Persist the database on the host across rebuilds.
+      - ./data:/app/data

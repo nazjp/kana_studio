@@ -1,0 +1,21 @@
+{% comment %}
+Renders one Conversion as a card, including the favorite toggle form.
+Included by home / history / favorites so the markup stays in one place.
+{% endcomment %}
+<li class="conversion-item">
+  <div class="conversion-main">
+    <span class="conversion-input">{{ conversion.input_text }}</span>
+    <span class="conversion-kana">{{ conversion.hiragana_text }}</span>
+    <span class="conversion-kana katakana">{{ conversion.katakana_text }}</span>
+  </div>
+  <div class="conversion-meta">
+    <span class="badge badge-{{ conversion.source_type }}">{{ conversion.get_source_type_display }}</span>
+    <form action="{% url 'toggle_favorite' conversion.pk %}" method="post" class="fav-form">
+      {% csrf_token %}
+      <button type="submit" class="fav-btn {% if conversion.is_favorite %}is-fav{% endif %}"
+              title="Toggle favorite">
+        {% if conversion.is_favorite %}&#9733;{% else %}&#9734;{% endif %}
+      </button>
+    </form>
+  </div>
+</li>

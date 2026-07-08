@@ -1,0 +1,17 @@
+{% extends "converter/base.html" %}
+{% block title %}History &middot; Kana Studio{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>History</h1>
+  {% if conversions %}
+    <ul class="conversion-list">
+      {% for conversion in conversions %}
+        {% include "converter/_conversion_item.html" %}
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">No conversions saved yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

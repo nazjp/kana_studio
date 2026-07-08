@@ -1,0 +1,46 @@
+{% extends "converter/base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h1>Convert to Kana</h1>
+  <p class="lede">Type romaji (e.g. <code>konnichiwa</code>) or English-like text
+     (e.g. <code>my name is wendi</code>) and get both hiragana and katakana.</p>
+
+  <form method="post" class="convert-form">
+    {% csrf_token %}
+    {{ form.input_text }}
+    <button type="submit" class="btn-primary">Convert</button>
+  </form>
+</section>
+
+{% if result %}
+<section class="results">
+  <div class="output-card">
+    <h2>Hiragana</h2>
+    <p class="kana-big">{{ result.hiragana_text }}</p>
+  </div>
+  <div class="output-card katakana">
+    <h2>Katakana</h2>
+    <p class="kana-big">{{ result.katakana_text }}</p>
+  </div>
+  <p class="result-note">
+    Detected as <span class="badge badge-{{ result.source_type }}">{{ result.get_source_type_display }}</span>
+    from &ldquo;{{ result.input_text }}&rdquo;.
+  </p>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Recent</h2>
+  {% if recent %}
+    <ul class="conversion-list">
+      {% for conversion in recent %}
+        {% include "converter/_conversion_item.html" %}
+      {% endfor %}
+    </ul>
+    <p><a href="{% url 'history' %}">See full history &rarr;</a></p>
+  {% else %}
+    <p class="empty">Nothing yet. Convert something above to get started.</p>
+  {% endif %}
+</section>
+{% endblock %}
